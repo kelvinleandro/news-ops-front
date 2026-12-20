@@ -18,7 +18,6 @@ import { LegalRiskTab } from '@/features/verifications/legal-risk-tab';
 import { LivePipelineStepper } from '@/features/verifications/live-pipeline-stepper';
 import { RawTextTab } from '@/features/verifications/raw-text-tab';
 import { ReviewPanel } from '@/features/verifications/review-panel';
-import { TelemetryTab } from '@/features/verifications/telemetry-tab';
 import { formatDateTime, formatInteger } from '@/lib/domain/format';
 import { isInProgressStatus, isTerminalStatus } from '@/lib/domain/status';
 import {
@@ -241,9 +240,6 @@ export function VerificationDetailWorkspace({
               <TabsTrigger value="audit" className="flex-none px-3">
                 Auditoria ({verification.auditLogs.length})
               </TabsTrigger>
-              <TabsTrigger value="telemetry" className="flex-none px-3">
-                Telemetria
-              </TabsTrigger>
             </TabsList>
 
             <TabsContent value="claims" className="mt-0">
@@ -272,14 +268,6 @@ export function VerificationDetailWorkspace({
 
             <TabsContent value="audit" className="mt-0">
               <AuditTab logs={verification.auditLogs} />
-            </TabsContent>
-
-            <TabsContent value="telemetry" className="mt-0">
-              <TelemetryTab
-                summary={verification.telemetrySummary}
-                runs={verification.agentRuns}
-                status={verification.status}
-              />
             </TabsContent>
           </Tabs>
         </div>

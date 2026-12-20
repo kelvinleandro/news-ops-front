@@ -31,20 +31,6 @@ export function formatConfidencePercent(score: number): string {
   return `${Math.round(clamped * 100)}%`;
 }
 
-export function formatUsdCost(amountUsd: number): string {
-  if (!Number.isFinite(amountUsd) || amountUsd <= 0) return '$0.0000';
-  if (amountUsd < 0.01) return `$${amountUsd.toFixed(6)}`;
-  return `$${amountUsd.toFixed(4)}`;
-}
-
-export function formatLatencyMs(latencyMs: number): string {
-  if (!Number.isFinite(latencyMs) || latencyMs < 0) return '—';
-  if (latencyMs >= 1000) {
-    return `${(latencyMs / 1000).toFixed(2).replace('.', ',')} s`;
-  }
-  return `${integerFormatter.format(Math.round(latencyMs))} ms`;
-}
-
 export function formatInteger(value: number): string {
   if (!Number.isFinite(value)) return '0';
   return integerFormatter.format(Math.round(value));

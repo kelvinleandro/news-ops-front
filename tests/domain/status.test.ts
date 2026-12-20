@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-  AGENT_NAME_LABELS,
   AUDIT_ACTION_LABELS,
   CLAIM_VERDICT_LABELS,
   EVIDENCE_SOURCE_LABELS,
@@ -83,12 +82,6 @@ describe('verification status classification', () => {
       'APPROVED',
       'CHANGES_REQUESTED',
       'REJECTED',
-    ]);
-    expect(Object.keys(AGENT_NAME_LABELS)).toEqual([
-      'EXTRACTOR',
-      'EDITORIAL_MEMORY',
-      'OFFICIAL_SOURCES',
-      'LEGAL_RISK',
     ]);
   });
 });

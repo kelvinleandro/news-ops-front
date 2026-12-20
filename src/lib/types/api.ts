@@ -29,12 +29,6 @@ export type EvidenceSourceType =
 
 export type AuditAction = 'APPROVED' | 'REJECTED' | 'CHANGES_REQUESTED';
 
-export type AgentName =
-  | 'EXTRACTOR'
-  | 'EDITORIAL_MEMORY'
-  | 'OFFICIAL_SOURCES'
-  | 'LEGAL_RISK';
-
 export interface ApiErrorResponse {
   statusCode: number;
   error: string;
@@ -174,35 +168,6 @@ export interface LegalFlag {
   requiresRightOfReply: boolean;
 }
 
-export interface AgentToolCall {
-  toolName: string;
-  args: Record<string, unknown>;
-  ok: boolean;
-  durationMs: number;
-}
-
-export interface AgentRun {
-  id: string;
-  verificationId: string;
-  agentName: AgentName;
-  model: string;
-  status: string;
-  promptTokens: number;
-  completionTokens: number;
-  estimatedCostUsd: number;
-  latencyMs: number;
-  toolCalls: AgentToolCall[];
-  errorMessage: string | null;
-  createdAt: string;
-}
-
-export interface TelemetrySummary {
-  totalPromptTokens: number;
-  totalCompletionTokens: number;
-  totalEstimatedCostUsd: number;
-  totalLatencyMs: number;
-}
-
 export interface AuditAiSnapshot {
   previousStatus: VerificationStatus;
   overallLegalRisk: LegalRiskLevel | null;
@@ -247,9 +212,7 @@ export interface VerificationDetail {
   updatedAt: string;
   claims: VerificationClaim[];
   legalFlags: LegalFlag[];
-  agentRuns: AgentRun[];
   auditLogs: AuditLog[];
-  telemetrySummary: TelemetrySummary;
 }
 
 export interface VerificationProgressEvent {
@@ -273,10 +236,4 @@ export interface ReviewVerificationResponse {
 export interface VerificationAuditResponse {
   verificationId: string;
   logs: AuditLog[];
-}
-
-export interface VerificationTelemetryResponse {
-  verificationId: string;
-  summary: TelemetrySummary;
-  runs: AgentRun[];
 }

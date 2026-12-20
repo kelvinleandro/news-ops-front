@@ -1,5 +1,4 @@
 import type {
-  AgentName,
   AuditAction,
   ClaimVerdict,
   EvidenceSourceType,
@@ -42,7 +41,6 @@ export interface PipelineStepDefinition {
     | 'CHECKING_OFFICIAL_SOURCES'
     | 'ASSESSING_LEGAL_RISK'
   >;
-  agentName: AgentName;
   label: string;
   description: string;
 }
@@ -50,25 +48,21 @@ export interface PipelineStepDefinition {
 export const PIPELINE_STEPS: readonly PipelineStepDefinition[] = [
   {
     status: 'EXTRACTING_CLAIMS',
-    agentName: 'EXTRACTOR',
     label: 'Extração de afirmações',
     description: 'Isolando afirmações factuais, entidades, datas e números.',
   },
   {
     status: 'CHECKING_ARCHIVE',
-    agentName: 'EDITORIAL_MEMORY',
     label: 'Acervo editorial',
     description: 'Consultando histórico interno em busca de precedentes e contradições.',
   },
   {
     status: 'CHECKING_OFFICIAL_SOURCES',
-    agentName: 'OFFICIAL_SOURCES',
     label: 'Fontes oficiais e portais',
     description: 'Cruzando dados em APIs públicas brasileiras e portais de notícias.',
   },
   {
     status: 'ASSESSING_LEGAL_RISK',
-    agentName: 'LEGAL_RISK',
     label: 'Risco jurídico',
     description: 'Avaliando calúnia, difamação e necessidade de ouvir o outro lado.',
   },
@@ -123,11 +117,4 @@ export const AUDIT_ACTION_LABELS: Record<AuditAction, string> = {
   APPROVED: 'Aprovada',
   CHANGES_REQUESTED: 'Ajustes solicitados',
   REJECTED: 'Rejeitada',
-};
-
-export const AGENT_NAME_LABELS: Record<AgentName, string> = {
-  EXTRACTOR: 'Extrator de Afirmações',
-  EDITORIAL_MEMORY: 'Memória Editorial (RAG)',
-  OFFICIAL_SOURCES: 'Fontes Oficiais & MCP',
-  LEGAL_RISK: 'Avaliação Jurídica',
 };

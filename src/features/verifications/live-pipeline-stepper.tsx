@@ -39,7 +39,7 @@ export function LivePipelineStepper({
         </AlertTitle>
         <AlertDescription className="text-red-800">
           {errorMessage ||
-            'Ocorreu um erro ao processar esta verificação. Tente enviar novamente ou consulte a aba de Telemetria.'}
+            'Ocorreu um erro ao processar esta verificação. Tente enviar novamente.'}
         </AlertDescription>
       </Alert>
     );

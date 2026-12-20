@@ -18,7 +18,7 @@ Built with **Next.js 16 (App Router)**, **React 19**, **Tailwind CSS 4**, and **
   - **Claims & Evidences:** Prioritizes `CONTRADICTED` claims with high-contrast visual emphasis, confidence indicators, and differentiated evidence sources (`EDITORIAL_ARCHIVE`, `OFFICIAL_API`, `MCP_TOOL`).
   - **Legal Risk:** Displays consolidated legal assessment, severity-ordered flags, and critical *"Obrigatório ouvir o outro lado"* (right of reply) alerts.
   - **Human-in-the-Loop with RBAC:** Sticky review panel reflecting role permissions (`REPORTER` vs `EDITOR`) — visually disabling and explaining `HIGH` legal risk approval and `REJECTED` actions for reporters while enabling full editorial control for editors.
-  - **Immutable Audit Trail & AI Telemetry:** Chronological comparison of AI snapshots vs. human decisions, plus token/cost/latency metrics and expandable agent `toolCalls`.
+  - **Immutable Audit Trail:** Chronological comparison of AI snapshots vs. human decisions, including actor role, email, comment, and timestamp.
 - **Semantic Editorial Archive (`/archive`):** Vector-search interface over previously published articles with similarity scores and serif excerpts, plus an `EDITOR`-only article ingestion modal.
 
 ---
@@ -43,7 +43,7 @@ src/
     (app)/                # Authenticated workspace (Topbar + AuthProvider)
       page.tsx            # Verifications dashboard
       verifications/new/  # New verification (Text & PDF)
-      verifications/[id]/ # Detail workspace (SSE, Claims, Legal, Review, Audit, Telemetry)
+      verifications/[id]/ # Detail workspace (SSE, Claims, Legal, Review, Audit)
       archive/            # Editorial archive search & EDITOR ingestion
     api/                  # BFF Route Handlers (auth, health, verifications, SSE proxy, archive)
   components/
