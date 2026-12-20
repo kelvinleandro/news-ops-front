@@ -13,12 +13,16 @@ function isProtectedPath(pathname: string): boolean {
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+  const sessionToken = request.cookies.get(SESSION_COOKIE_NAME)?.value;
+
+  if (pathname === '/login' && sessionToken) {
+    return NextResponse.redirect(new URL('/', request.url));
+  }
 
   if (!isProtectedPath(pathname)) {
     return NextResponse.next();
   }
 
-  const sessionToken = request.cookies.get(SESSION_COOKIE_NAME)?.value;
   if (!sessionToken) {
     const loginUrl = new URL('/login', request.url);
     const nextTarget = `${pathname}${search}`;
