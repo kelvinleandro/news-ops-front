@@ -11,6 +11,8 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { ClaimsTab } from '@/features/verifications/claims-tab';
+import { LegalRiskTab } from '@/features/verifications/legal-risk-tab';
 import { LivePipelineStepper } from '@/features/verifications/live-pipeline-stepper';
 import { RawTextTab } from '@/features/verifications/raw-text-tab';
 import { formatDateTime, formatInteger } from '@/lib/domain/format';
@@ -240,19 +242,19 @@ export function VerificationDetailWorkspace({
             </TabsList>
 
             <TabsContent value="claims" className="mt-0">
-              <Card className="border-border bg-card shadow-none">
-                <CardContent className="py-8 text-center text-sm text-muted-foreground">
-                  Aba Afirmações & Evidências será conectada na Task 12.
-                </CardContent>
-              </Card>
+              <ClaimsTab
+                claims={verification.claims}
+                status={verification.status}
+              />
             </TabsContent>
 
             <TabsContent value="legal" className="mt-0">
-              <Card className="border-border bg-card shadow-none">
-                <CardContent className="py-8 text-center text-sm text-muted-foreground">
-                  Aba Risco Jurídico será conectada na Task 12.
-                </CardContent>
-              </Card>
+              <LegalRiskTab
+                overallLegalRisk={verification.overallLegalRisk}
+                legalSummary={verification.legalSummary}
+                legalFlags={verification.legalFlags}
+                status={verification.status}
+              />
             </TabsContent>
 
             <TabsContent value="raw" className="mt-0">
