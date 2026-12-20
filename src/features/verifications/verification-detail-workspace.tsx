@@ -18,6 +18,7 @@ import { LegalRiskTab } from '@/features/verifications/legal-risk-tab';
 import { LivePipelineStepper } from '@/features/verifications/live-pipeline-stepper';
 import { RawTextTab } from '@/features/verifications/raw-text-tab';
 import { ReviewPanel } from '@/features/verifications/review-panel';
+import { TelemetryTab } from '@/features/verifications/telemetry-tab';
 import { formatDateTime, formatInteger } from '@/lib/domain/format';
 import { isInProgressStatus, isTerminalStatus } from '@/lib/domain/status';
 import {
@@ -274,11 +275,11 @@ export function VerificationDetailWorkspace({
             </TabsContent>
 
             <TabsContent value="telemetry" className="mt-0">
-              <Card className="border-border bg-card shadow-none">
-                <CardContent className="py-8 text-center text-sm text-muted-foreground">
-                  Aba Telemetria será conectada na Task 14.
-                </CardContent>
-              </Card>
+              <TelemetryTab
+                summary={verification.telemetrySummary}
+                runs={verification.agentRuns}
+                status={verification.status}
+              />
             </TabsContent>
           </Tabs>
         </div>
