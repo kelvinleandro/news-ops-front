@@ -11,10 +11,13 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useAuth } from '@/features/auth/auth-context';
+import { AuditTab } from '@/features/verifications/audit-tab';
 import { ClaimsTab } from '@/features/verifications/claims-tab';
 import { LegalRiskTab } from '@/features/verifications/legal-risk-tab';
 import { LivePipelineStepper } from '@/features/verifications/live-pipeline-stepper';
 import { RawTextTab } from '@/features/verifications/raw-text-tab';
+import { ReviewPanel } from '@/features/verifications/review-panel';
 import { formatDateTime, formatInteger } from '@/lib/domain/format';
 import { isInProgressStatus, isTerminalStatus } from '@/lib/domain/status';
 import {
@@ -31,6 +34,7 @@ export function VerificationDetailWorkspace({
   initialVerification,
 }: VerificationDetailWorkspaceProps) {
   const router = useRouter();
+  const { user } = useAuth();
   const [verification, setVerification] =
     useState<VerificationDetail>(initialVerification);
   const [liveMessage, setLiveMessage] = useState<string | null>(null);
@@ -266,11 +270,7 @@ export function VerificationDetailWorkspace({
             </TabsContent>
 
             <TabsContent value="audit" className="mt-0">
-              <Card className="border-border bg-card shadow-none">
-                <CardContent className="py-8 text-center text-sm text-muted-foreground">
-                  Aba Auditoria será conectada na Task 13.
-                </CardContent>
-              </Card>
+              <AuditTab logs={verification.auditLogs} />
             </TabsContent>
 
             <TabsContent value="telemetry" className="mt-0">
@@ -348,6 +348,26 @@ export function VerificationDetailWorkspace({
               </dl>
             </CardContent>
           </Card>
+
+          <ReviewPanel
+            verificationId={verification.id}
+            userRole={user.role}
+            status={verification.status}
+            overallLegalRisk={verification.overallLegalRisk}
+            latestAuditLog={
+              verification.auditLogs.length > 0
+                ? verification.auditLogs[verification.auditLogs.length - 1]
+                : null
+            }
+            onReviewSuccess={(result) => {
+              setVerification((prev) => ({
+                ...prev,
+                status: result.status,
+                updatedAt: result.auditLog.createdAt,
+                auditLogs: [...prev.auditLogs, result.auditLog],
+              }));
+            }}
+          />
         </aside>
       </div>
     </div>
