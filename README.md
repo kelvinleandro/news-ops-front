@@ -6,6 +6,8 @@ Built with **Next.js 16 (App Router)**, **React 19**, **Tailwind CSS 4**, and **
 
 > **Companion Backend Repository:** This frontend consumes the NestJS 12 + LangGraph multi-agent API located at **[news-ops-back](https://github.com/kelvinleandro/news-ops-back)**
 
+![preview](./preview.png)
+
 ---
 
 ## Key Features
